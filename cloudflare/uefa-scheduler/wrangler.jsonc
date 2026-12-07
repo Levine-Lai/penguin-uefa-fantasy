@@ -6,7 +6,7 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "triggers": {
-    // Daily 09:00 Beijing, followed by a 09:15 backup check.
-    "crons": ["0 1 * * *", "15 1 * * *"]
+    // Daily 09:00 Beijing, followed by checks for missed or failed runs.
+    "crons": ["0 1 * * *", "15,30,45 1 * * *"]
   }
 }
