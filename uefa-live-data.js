@@ -1,5 +1,5 @@
 window.PENGUIN_UEFA_SNAPSHOT = {
-  "generatedAt": "2026-11-26T01:41:46.389Z",
+  "generatedAt": "2026-12-07T08:07:13.048Z",
   "scheduledRefreshDate": "2026-11-02",
   "matchday": 5,
   "source": "UEFA UCL Fantasy opponent-team API",
@@ -86828,8 +86828,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "chip": null,
       "cards": {
         "WC": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         },
         "LL": {
           "used": true,
@@ -92347,8 +92347,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 3
         },
         "LL": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         }
       },
       "overallPoints": 427,
