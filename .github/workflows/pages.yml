@@ -2,15 +2,12 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
-  workflow_run:
-    workflows: ["Update UEFA Fantasy Data"]
     branches: [main]
-    types: [completed]
+  workflow_dispatch:
+  workflow_call:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -20,26 +17,64 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      artifact_name: ${{ steps.artifact_name.outputs.name }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Stage public files
+        run: |
+          mkdir "$RUNNER_TEMP/uefa-pages"
+          cp -r .nojekyll ./*.html ./*.css ./*.js favicon.svg assets "$RUNNER_TEMP/uefa-pages/"
+
+      - name: Name the artifact for this build attempt
+        id: artifact_name
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload static files
+        id: upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ steps.artifact_name.outputs.name }}
+          path: ${{ runner.temp }}/uefa-pages
+          include-hidden-files: true
+
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload static files
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: .
+      - name: Wait for the uploaded artifact to appear in the Actions API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          ARTIFACT_NAME: ${{ needs.build.outputs.artifact_name }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          for attempt in {1..15}; do
+            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${ARTIFACT_NAME}" --jq '.artifacts[] | select(.expired == false) | .id' | grep -Fx "$ARTIFACT_ID"; then
+              exit 0
+            fi
+            echo "Waiting for Pages artifact (attempt $attempt/15)."
+            sleep 5
+          done
+          echo "::error::Pages artifact $ARTIFACT_ID did not become visible."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}

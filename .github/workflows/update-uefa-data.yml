@@ -3,11 +3,7 @@ run-name: ${{ inputs.scheduled_date && format('Cloudflare UEFA refresh {0}', inp
 
 on:
   schedule:
-    # 01:00 UTC = 09:00 Beijing. The script skips mornings without overnight matches.
-    - cron: "0 1 * * *"
-    # Backup triggers at 09:17, 09:32, 09:47 and 10:07 Beijing.
-    # Completed days skip before requesting UEFA data.
-    - cron: "17,32,47 1 * * *"
+    # GitHub fallback at 10:07 Beijing if Cloudflare's daily refresh did not complete.
     - cron: "7 2 * * *"
   workflow_dispatch:
     inputs:
@@ -16,8 +12,7 @@ on:
         type: string
         required: false
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: update-uefa-data
@@ -25,21 +20,26 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.publication.outputs.publish }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
-      - name: Refresh after UEFA match nights
+      - name: Refresh latest UEFA round
         if: github.event_name == 'schedule' || inputs.scheduled_date != ''
         env:
           UEFA_SCHEDULED_RUN: "1"
@@ -59,9 +59,12 @@ jobs:
           UEFA_COOKIE: ${{ secrets.UEFA_COOKIE }}
         run: node fetch-uefa-snapshot.mjs
 
-      - name: Commit updated snapshot
+      - name: Commit snapshot and refresh status
         run: |
           git add uefa-live-data.js index.html commentary.html
+          if [ -f .github/uefa-refresh-state.json ]; then
+            git add .github/uefa-refresh-state.json
+          fi
           if git diff --cached --quiet; then
             echo "No UEFA data update was needed."
             exit 0
@@ -72,9 +75,35 @@ jobs:
           git pull --rebase origin main
           git push
 
+      - name: Check whether the live snapshot needs publishing
+        id: publication
+        env:
+          SITE: https://levine-lai.github.io/penguin-uefa-fantasy/
+        run: |
+          # Check the snapshot referenced by the live HTML, including its cache key.
+          publish=true
+          if curl --fail --silent --show-error --max-time 20 "${SITE}?check=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/live-index.html"; then
+            asset=$(sed -n 's/.*src="\.\/\(uefa-live-data\.js?v=[0-9]*\)".*/\1/p' "$RUNNER_TEMP/live-index.html")
+            if [ -n "$asset" ] && curl --fail --silent --show-error --max-time 20 "${SITE}${asset}" -o "$RUNNER_TEMP/live-uefa-data.js" && cmp -s uefa-live-data.js "$RUNNER_TEMP/live-uefa-data.js"; then
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "Pages publication required: $publish"
+
       - name: Report refresh result
         if: always()
         run: |
           echo "### UEFA refresh" >> "$GITHUB_STEP_SUMMARY"
-          echo "Result: ${{ job.status }}. Match-night refreshes skip completed days and retry once 15 minutes after a fetch failure." >> "$GITHUB_STEP_SUMMARY"
-          node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync("uefa-live-data.js","utf8").replace(/^window\.PENGUIN_UEFA_SNAPSHOT\s*=\s*/,"").replace(/;\s*$/,""));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`\nPublished snapshot: GD${s.matchday}, fetched ${s.generatedAt}\n`);'
+          echo "Data job: ${{ job.status }}. Daily refreshes retry once 15 minutes after a fetch failure." >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync("uefa-live-data.js","utf8").replace(/^window\.PENGUIN_UEFA_SNAPSHOT\s*=\s*/,"").replace(/;\s*$/,""));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`\nRepository snapshot: GD${s.matchday}, generated ${s.generatedAt}\n`);'
+
+  publish:
+    needs: update
+    if: needs.update.outputs.publish == 'true'
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

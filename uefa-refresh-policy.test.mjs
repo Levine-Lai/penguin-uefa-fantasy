@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { refreshMatchday, scheduledRefreshMatchday, scheduledRefreshCompleted, sameSnapshotData } from "./uefa-refresh-policy.mjs";
+import { refreshMatchday, scheduledRefreshCompleted, sameSnapshotData } from "./uefa-refresh-policy.mjs";
 
 const windows = [{ number: 3, start: "2026-10-20", end: "2026-10-21" }];
 test("fallback skips successful runs but retries stale days and wrong rounds", () => {
@@ -12,15 +12,10 @@ test("fallback skips successful runs but retries stale days and wrong rounds", (
   assert.equal(scheduledRefreshCompleted({ ...snapshot, generatedAt: "invalid" }, 4, "2026-11-05"), false);
   assert.equal(scheduledRefreshCompleted({ matchday: 4, scheduledRefreshDate: "2026-11-05" }, 4, "2026-11-05"), true);
   assert.equal(scheduledRefreshCompleted({ ...snapshot, generatedAt: "2026-11-05T16:00:00Z" }, 4, "2026-11-05"), false);
-});
-test("scheduled refresh only runs on mornings after match nights", () => {
-  assert.equal(scheduledRefreshMatchday(windows, "2026-10-20"), null);
-  assert.equal(scheduledRefreshMatchday(windows, "2026-10-21"), 3);
-  assert.equal(scheduledRefreshMatchday(windows, "2026-10-22"), 3);
-  assert.equal(scheduledRefreshMatchday(windows, "2026-10-23"), null);
-  const single = [{ number: 8, start: "2027-01-27", end: "2027-01-27" }];
-  assert.equal(scheduledRefreshMatchday(single, "2027-01-28"), 8);
-  assert.equal(scheduledRefreshMatchday(single, "2027-01-29"), null);
+  const lastCheck = { date: "2026-11-06", matchday: 4 };
+  assert.equal(scheduledRefreshCompleted(snapshot, 4, "2026-11-06", lastCheck), true);
+  assert.equal(scheduledRefreshCompleted(snapshot, 5, "2026-11-06", lastCheck), false);
+  assert.equal(scheduledRefreshCompleted(snapshot, 4, "2026-11-07", lastCheck), false);
 });
 test("daily checks keep GD3 even on non-matchdays", () => {
   assert.equal(refreshMatchday(windows, "2026-10-20"), null);
