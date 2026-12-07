@@ -1,12 +1,12 @@
-import { MATCHDAY_WINDOWS, scheduledRefreshMatchday, shanghaiDateString } from "../../uefa-refresh-policy.mjs";
+import { shanghaiDateString } from "../../uefa-refresh-policy.mjs";
 
 const workflow = "https://api.github.com/repos/Levine-Lai/penguin-uefa-fantasy/actions/workflows/update-uefa-data.yml";
 
 export default {
   async scheduled(event, env) {
     const date = shanghaiDateString(event.scheduledTime);
-    if (date !== shanghaiDateString() || !scheduledRefreshMatchday(MATCHDAY_WINDOWS, date)) {
-      console.log(`No UEFA refresh due for ${date}.`);
+    if (date !== shanghaiDateString()) {
+      console.log(`Skipped stale UEFA trigger for ${date}.`);
       return;
     }
     if (!env.GITHUB_ACTIONS_TOKEN) throw new Error("Missing GITHUB_ACTIONS_TOKEN binding.");

@@ -1,9 +1,11 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { MATCHDAY_WINDOWS, shanghaiDateString, refreshMatchday, scheduledRefreshMatchday, scheduledRefreshCompleted, sameSnapshotData } from "./uefa-refresh-policy.mjs";
+import { MATCHDAY_WINDOWS, shanghaiDateString, refreshMatchday, scheduledRefreshCompleted, sameSnapshotData } from "./uefa-refresh-policy.mjs";
 import { buildTransfers } from "./uefa-transfers.mjs";
 
 const CURRENT_USER_GUID = "7649f634-a5a9-11f1-ad1f-b33810b58db2";
 const TODAY = process.env.UEFA_TODAY || shanghaiDateString();
+const SCHEDULED = process.env.UEFA_SCHEDULED_RUN === "1";
+const REFRESH_STATE_PATH = ".github/uefa-refresh-state.json";
 const dueMatchday = refreshMatchday(MATCHDAY_WINDOWS, TODAY);
 const scheduledMatchday = dueMatchday
   || [...MATCHDAY_WINDOWS].reverse().find((item) => item.start <= TODAY)?.number
@@ -17,14 +19,14 @@ if (!Number.isInteger(MATCHDAY) || MATCHDAY < 1 || MATCHDAY > 8) {
   throw new Error(`Invalid UEFA_MATCHDAY: ${process.env.UEFA_MATCHDAY}`);
 }
 
-if (process.env.UEFA_SCHEDULED_RUN === "1") {
+if (SCHEDULED) {
   const scheduledDate = process.env.UEFA_SCHEDULED_DATE;
   if (scheduledDate && scheduledDate !== TODAY) {
     console.log(`Skipped scheduled refresh: trigger date does not match ${TODAY}.`);
     process.exit(0);
   }
-  if (!scheduledRefreshMatchday(MATCHDAY_WINDOWS, TODAY)) {
-    console.log(`Skipped scheduled refresh: no UEFA matches overnight before ${TODAY}.`);
+  if (!dueMatchday) {
+    console.log(`Skipped scheduled refresh: the first UEFA round has not started.`);
     process.exit(0);
   }
 }
@@ -37,9 +39,15 @@ try {
   previousSnapshot = {};
 }
 
-if (process.env.UEFA_SCHEDULED_RUN === "1" && scheduledRefreshCompleted(previousSnapshot, MATCHDAY, TODAY)) {
-  console.log(`Skipped scheduled refresh: GD${MATCHDAY} already completed for ${TODAY}.`);
-  process.exit(0);
+if (SCHEDULED) {
+  const stateSource = await readFile(REFRESH_STATE_PATH, "utf8").catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+    return "null";
+  });
+  if (scheduledRefreshCompleted(previousSnapshot, MATCHDAY, TODAY, JSON.parse(stateSource))) {
+    console.log(`Skipped scheduled refresh: GD${MATCHDAY} already completed for ${TODAY}.`);
+    process.exit(0);
+  }
 }
 
 async function fetchJson(url, options) {
@@ -307,7 +315,7 @@ const previousExtras = Array.isArray(previousSnapshot.extras)
   : [];
 const snapshot = {
   generatedAt: new Date().toISOString(),
-  scheduledRefreshDate: process.env.UEFA_SCHEDULED_RUN === "1"
+  scheduledRefreshDate: SCHEDULED
     ? TODAY
     : previousSnapshot.scheduledRefreshDate || null,
   matchday: MATCHDAY,
@@ -324,15 +332,17 @@ const snapshot = {
     [MATCHDAY]: roundAnalytics,
   },
 };
-if (sameSnapshotData(previousSnapshot, snapshot)
-    && (process.env.UEFA_SCHEDULED_RUN !== "1" || previousSnapshot.scheduledRefreshDate === TODAY)) {
-  console.log(`Checked GD${MATCHDAY}: UEFA data unchanged; no new commit required.`);
-  process.exit(0);
+if (sameSnapshotData(previousSnapshot, snapshot)) {
+  console.log(`Checked GD${MATCHDAY}: UEFA data unchanged.`);
+} else {
+  await writeFile("uefa-live-data.js", `window.PENGUIN_UEFA_SNAPSHOT = ${JSON.stringify(snapshot, null, 2)};\n`, "utf8");
+  const assetVersion = Date.now();
+  for (const page of ["index.html", "commentary.html"]) {
+    const source = await readFile(page, "utf8");
+    await writeFile(page, source.replace(/uefa-live-data\.js\?v=[^"']+/, `uefa-live-data.js?v=${assetVersion}`), "utf8");
+  }
+  console.log(`Saved GD${MATCHDAY}: ${officialRecords.length} official records and ${snapshot.extras.length} extras (${MATCHDAY_STATUS_OVERRIDE || "live"}).`);
 }
-await writeFile("uefa-live-data.js", `window.PENGUIN_UEFA_SNAPSHOT = ${JSON.stringify(snapshot, null, 2)};\n`, "utf8");
-const indexSource = await readFile("index.html", "utf8");
-const assetVersion = Date.now();
-await writeFile("index.html", indexSource.replace(/uefa-live-data\.js\?v=[^"']+/, `uefa-live-data.js?v=${assetVersion}`), "utf8");
-const commentarySource = await readFile("commentary.html", "utf8");
-await writeFile("commentary.html", commentarySource.replace(/uefa-live-data\.js\?v=[^"']+/, `uefa-live-data.js?v=${assetVersion}`), "utf8");
-console.log(`Saved GD${MATCHDAY}: ${officialRecords.length} official records and ${snapshot.extras.length} extras (${MATCHDAY_STATUS_OVERRIDE || "live"}).`);
+if (SCHEDULED) {
+  await writeFile(REFRESH_STATE_PATH, `${JSON.stringify({ date: TODAY, matchday: MATCHDAY })}\n`, "utf8");
+}
