@@ -25,6 +25,7 @@ jobs:
     outputs:
       artifact_name: ${{ steps.artifact_name.outputs.name }}
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      snapshot_sha: ${{ steps.stage.outputs.snapshot_sha }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v7
@@ -33,9 +34,12 @@ jobs:
           persist-credentials: false
 
       - name: Stage public files
+        id: stage
         run: |
           mkdir "$RUNNER_TEMP/uefa-pages"
           cp -r .nojekyll ./*.html ./*.css ./*.js favicon.svg assets "$RUNNER_TEMP/uefa-pages/"
+          snapshot_sha=$(sha256sum "$RUNNER_TEMP/uefa-pages/uefa-live-data.js" | cut -d ' ' -f 1)
+          echo "snapshot_sha=$snapshot_sha" >> "$GITHUB_OUTPUT"
 
       - name: Name the artifact for this build attempt
         id: artifact_name
@@ -78,3 +82,24 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
+
+      - name: Verify the live site serves the deployed UEFA snapshot
+        env:
+          SITE: https://levine-lai.github.io/penguin-uefa-fantasy/
+          EXPECTED_SHA: ${{ needs.build.outputs.snapshot_sha }}
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 10 "${SITE}?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}" -o "$RUNNER_TEMP/live-index.html"; then
+              asset=$(sed -n 's/.*src="\.\/\(uefa-live-data\.js?v=[0-9]*\)".*/\1/p' "$RUNNER_TEMP/live-index.html")
+              if [ -n "$asset" ] && curl --fail --silent --show-error --max-time 10 "${SITE}${asset}" -o "$RUNNER_TEMP/live-uefa-data.js"; then
+                live_sha=$(sha256sum "$RUNNER_TEMP/live-uefa-data.js" | cut -d ' ' -f 1)
+                if [ "$live_sha" = "$EXPECTED_SHA" ]; then
+                  echo "The live homepage serves the deployed UEFA snapshot."
+                  exit 0
+                fi
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::The live homepage did not serve the deployed UEFA snapshot."
+          exit 1
