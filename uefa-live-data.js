@@ -1,6 +1,6 @@
 window.PENGUIN_UEFA_SNAPSHOT = {
-  "generatedAt": "2026-12-07T08:07:13.048Z",
-  "scheduledRefreshDate": "2026-11-02",
+  "generatedAt": "2026-12-08T01:00:23.077Z",
+  "scheduledRefreshDate": "2026-12-08",
   "matchday": 5,
   "source": "UEFA UCL Fantasy opponent-team API",
   "teamFixtures": {
@@ -83964,8 +83964,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "chip": "LL",
       "cards": {
         "WC": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         },
         "LL": {
           "used": true,
@@ -90426,8 +90426,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "chip": null,
       "cards": {
         "WC": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         },
         "LL": {
           "used": true,
@@ -92585,8 +92585,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 5
         },
         "LL": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         }
       },
       "overallPoints": 421,
@@ -96075,8 +96075,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "chip": "LL",
       "cards": {
         "WC": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         },
         "LL": {
           "used": true,
@@ -96995,8 +96995,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": null
         },
         "LL": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 6
         }
       },
       "overallPoints": 430,
