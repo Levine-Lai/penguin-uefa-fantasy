@@ -1,6 +1,6 @@
 window.PENGUIN_UEFA_SNAPSHOT = {
-  "generatedAt": "2026-12-10T16:45:16.282Z",
-  "scheduledRefreshDate": "2026-12-11",
+  "generatedAt": "2026-12-11T18:00:05.995Z",
+  "scheduledRefreshDate": "2026-12-12",
   "matchday": 6,
   "source": "UEFA UCL Fantasy opponent-team API",
   "teamFixtures": {
@@ -100200,7 +100200,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "region": "arctic",
       "guid": "63baaca0-a943-11f1-b657-15250a1e92f9",
       "fantasyTeam": "jingluo",
-      "displayName": "Ray",
+      "displayName": "1141485074",
       "matchday": 6,
       "score": 45,
       "rawScore": 45,
@@ -101111,7 +101111,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "region": "arctic",
       "guid": "02d501fa-99d6-11f1-9099-21824ba98c86",
       "fantasyTeam": "heavy serenade",
-      "displayName": "alcc_1351112684@qq.com",
+      "displayName": "alcc_1351112684",
       "matchday": 6,
       "score": 52,
       "rawScore": 56,
@@ -101788,7 +101788,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "region": "arctic",
       "guid": "7098281e-a518-11f1-bf90-8183cab79215",
       "fantasyTeam": "九命黑獭一统天下",
-      "displayName": "2269898168@qq.com",
+      "displayName": "2269898168",
       "matchday": 6,
       "score": 45,
       "rawScore": 49,
@@ -102509,7 +102509,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": true,
           "played": true,
@@ -102625,7 +102625,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -102827,7 +102827,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "region": "arctic",
       "guid": "1b914a22-a8dc-11f1-8854-9b8aaf24794f",
       "fantasyTeam": "Jzl",
-      "displayName": "vx",
+      "displayName": "fuyuhui10",
       "matchday": 6,
       "score": 49,
       "rawScore": 49,
@@ -104524,7 +104524,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -105952,7 +105952,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -106820,7 +106820,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -110571,7 +110571,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -110947,7 +110947,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -113136,7 +113136,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": true,
           "played": false,
@@ -113230,7 +113230,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -113826,7 +113826,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -114267,7 +114267,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": true,
           "played": true,
@@ -114492,7 +114492,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -114893,7 +114893,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": true,
           "played": true,
@@ -115536,7 +115536,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": false,
           "played": true,
@@ -116872,8 +116872,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "chip": null,
       "cards": {
         "WC": {
-          "used": false,
-          "matchday": null
+          "used": true,
+          "matchday": 7
         },
         "LL": {
           "used": false,
@@ -117248,7 +117248,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": true,
           "played": true,
@@ -117485,7 +117485,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
         {
           "id": 250123068,
           "name": "E. Konsa",
-          "points": 0,
+          "points": -1,
           "captain": false,
           "bench": true,
           "played": true,
