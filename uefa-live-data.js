@@ -1,6 +1,6 @@
 window.PENGUIN_UEFA_SNAPSHOT = {
-  "generatedAt": "2026-12-11T18:00:05.995Z",
-  "scheduledRefreshDate": "2026-12-12",
+  "generatedAt": "2026-12-14T17:14:12.386Z",
+  "scheduledRefreshDate": "2026-12-15",
   "matchday": 6,
   "source": "UEFA UCL Fantasy opponent-team API",
   "teamFixtures": {
@@ -102592,8 +102592,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "珠海兵工厂",
       "displayName": "Ericking Arsenal",
       "matchday": 6,
-      "score": 65,
-      "rawScore": 65,
+      "score": 64,
+      "rawScore": 64,
       "transferPenalty": 0,
       "transferCount": 2,
       "chip": null,
@@ -102607,7 +102607,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": null
         }
       },
-      "overallPoints": 492,
+      "overallPoints": 491,
       "captain": "A. Grimaldo",
       "lineup": [
         {
@@ -104393,8 +104393,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "johnnyocean",
       "displayName": "Jim Ocean",
       "matchday": 6,
-      "score": 58,
-      "rawScore": 58,
+      "score": 57,
+      "rawScore": 57,
       "transferPenalty": 0,
       "transferCount": 2,
       "chip": null,
@@ -104408,7 +104408,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": null
         }
       },
-      "overallPoints": 495,
+      "overallPoints": 494,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -105907,8 +105907,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "蒂亚鸽鸽鸽",
       "displayName": "南无十三鸽",
       "matchday": 6,
-      "score": 51,
-      "rawScore": 51,
+      "score": 50,
+      "rawScore": 50,
       "transferPenalty": 0,
       "transferCount": 2,
       "chip": null,
@@ -105922,7 +105922,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 3
         }
       },
-      "overallPoints": 470,
+      "overallPoints": 469,
       "captain": "F. Wirtz",
       "lineup": [
         {
@@ -106799,8 +106799,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "Yamine Lmao",
       "displayName": "Kevin",
       "matchday": 6,
-      "score": 65,
-      "rawScore": 65,
+      "score": 64,
+      "rawScore": 64,
       "transferPenalty": 0,
       "transferCount": 2,
       "chip": null,
@@ -106814,7 +106814,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 3
         }
       },
-      "overallPoints": 425,
+      "overallPoints": 424,
       "captain": "N. Paz",
       "lineup": [
         {
@@ -110550,8 +110550,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "Lens",
       "displayName": "寂",
       "matchday": 6,
-      "score": 75,
-      "rawScore": 75,
+      "score": 74,
+      "rawScore": 74,
       "transferPenalty": 0,
       "transferCount": 0,
       "chip": "WC",
@@ -110565,7 +110565,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 5
         }
       },
-      "overallPoints": 447,
+      "overallPoints": 446,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -110878,8 +110878,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "Yummy",
       "displayName": "Ethan",
       "matchday": 6,
-      "score": 56,
-      "rawScore": 56,
+      "score": 55,
+      "rawScore": 55,
       "transferPenalty": 0,
       "transferCount": 2,
       "chip": null,
@@ -110893,7 +110893,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 3
         }
       },
-      "overallPoints": 495,
+      "overallPoints": 494,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -113209,8 +113209,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "wc1018",
       "displayName": "鬼嗨hi",
       "matchday": 6,
-      "score": 58,
-      "rawScore": 62,
+      "score": 57,
+      "rawScore": 61,
       "transferPenalty": -4,
       "transferCount": 3,
       "chip": null,
@@ -113224,7 +113224,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 3
         }
       },
-      "overallPoints": 505,
+      "overallPoints": 504,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -113696,8 +113696,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "Frank Hua",
       "displayName": "Hua",
       "matchday": 6,
-      "score": 49,
-      "rawScore": 53,
+      "score": 48,
+      "rawScore": 52,
       "transferPenalty": -4,
       "transferCount": 3,
       "chip": null,
@@ -113711,7 +113711,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 5
         }
       },
-      "overallPoints": 409,
+      "overallPoints": 408,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -114398,8 +114398,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "红衫圣殿",
       "displayName": "Eric",
       "matchday": 6,
-      "score": 75,
-      "rawScore": 79,
+      "score": 74,
+      "rawScore": 78,
       "transferPenalty": -4,
       "transferCount": 3,
       "chip": null,
@@ -114413,7 +114413,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": null
         }
       },
-      "overallPoints": 452,
+      "overallPoints": 451,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -115406,8 +115406,8 @@ window.PENGUIN_UEFA_SNAPSHOT = {
       "fantasyTeam": "联曼",
       "displayName": "Jia",
       "matchday": 6,
-      "score": 47,
-      "rawScore": 47,
+      "score": 46,
+      "rawScore": 46,
       "transferPenalty": 0,
       "transferCount": 2,
       "chip": null,
@@ -115421,7 +115421,7 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "matchday": 5
         }
       },
-      "overallPoints": 412,
+      "overallPoints": 411,
       "captain": "M. Olise",
       "lineup": [
         {
@@ -129221,16 +129221,6 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "minutes": 90
         },
         {
-          "id": 250123068,
-          "name": "E. Konsa",
-          "club": "ARS",
-          "points": 0,
-          "price": 4.7,
-          "ownership": 6,
-          "played": true,
-          "minutes": 45
-        },
-        {
           "id": 250096761,
           "name": "J. Martínez",
           "club": "INT",
@@ -129389,6 +129379,16 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "ownership": 1,
           "played": true,
           "minutes": 13
+        },
+        {
+          "id": 250010802,
+          "name": "R. Lukaku",
+          "club": "FEN",
+          "points": 1,
+          "price": 7.3,
+          "ownership": 1,
+          "played": true,
+          "minutes": 22
         }
       ],
       "hiddenGems": [
@@ -129665,16 +129665,6 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "minutes": 90
         },
         {
-          "id": 250123068,
-          "name": "E. Konsa",
-          "club": "ARS",
-          "points": 0,
-          "price": 4.7,
-          "ownership": 6,
-          "played": true,
-          "minutes": 45
-        },
-        {
           "id": 250096761,
           "name": "J. Martínez",
           "club": "INT",
@@ -129893,6 +129883,16 @@ window.PENGUIN_UEFA_SNAPSHOT = {
           "ownership": 19,
           "played": true,
           "minutes": 74
+        },
+        {
+          "id": 250104066,
+          "name": "D. Szoboszlai",
+          "club": "LIV",
+          "points": 1,
+          "price": 7,
+          "ownership": 9,
+          "played": true,
+          "minutes": 6
         }
       ]
     }
